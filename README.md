@@ -24,17 +24,19 @@ Select text in any app, press **⌥⇧R**, and a small popup under the menu bar 
 - **History:** results are saved to a file you choose, or not at all.
 - **Native and small:** written in Swift and SwiftUI, with no other dependencies.
 
-## Download and install
+## Install
 
-You need macOS 14 or later and [Xcode](https://apps.apple.com/app/xcode/id497799835). Open Xcode once after installing it, so that it can finish its setup. Then run this in Terminal:
+Requires macOS 14 or later. Run this in Terminal:
 
 ```sh
 git clone https://github.com/sparshalc/Sudhar.git
 cd Sudhar
-./scripts/build-app.sh
-cp -R dist/Sudhar.app /Applications/
-open /Applications/Sudhar.app
+./build.sh install
 ```
+
+This builds the app, copies it to `/Applications` and opens it. You do not need Xcode, only Apple's free Command Line Tools, version 26 or later. If you do not have them, run `xcode-select --install` first.
+
+To update, run `git pull` and then `./build.sh install` again. macOS treats the new build as a different app, so remove Sudhar from the Accessibility list in System Settings and add it again.
 
 ### First launch
 
@@ -83,9 +85,9 @@ Click the menu bar icon to switch the AI service, API key, preferred style or hi
 ## Development
 
 ```sh
-./scripts/test.sh               # unit tests
-open Package.swift              # open in Xcode
-swift scripts/make-icon.swift   # redraw the app icon
+./build.sh run    # build and open, without installing
+./build.sh test   # unit tests
+./build.sh icon   # redraw the app icon
 ```
 
 - `Sources/SudharCore`: AI services, prompts, key storage and history. No UI.
@@ -93,10 +95,10 @@ swift scripts/make-icon.swift   # redraw the app icon
 
 **Adding an AI service:** implement `RephraseProvider`, using `EventStream` for the request, and add it to `Providers.all`.
 
-**Signing:** by default the app is signed ad hoc, so macOS treats every rebuild as a new app. After a rebuild, remove Sudhar from the Accessibility list and add it again, and expect a Keychain prompt. To avoid this, sign with a certificate:
+**Signing:** by default the app is signed ad hoc, so after every rebuild macOS asks for Accessibility access again, and may ask before letting the app read its saved API key. To avoid this, sign with a certificate:
 
 ```sh
-CODESIGN_IDENTITY="Apple Development: Your Name (TEAMID)" ./scripts/build-app.sh
+CODESIGN_IDENTITY="Apple Development: Your Name (TEAMID)" ./build.sh install
 ```
 
 ## License

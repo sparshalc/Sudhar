@@ -1,5 +1,5 @@
 // Draws the app icon and writes Resources/AppIcon.icns.
-// Run from the project folder: swift scripts/make-icon.swift
+// Run from the project folder: ./build.sh icon
 import AppKit
 
 func drawIcon(pixels: Int) -> Data {
