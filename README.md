@@ -26,7 +26,21 @@ Select text in any app, press **⌥⇧R**, and a small popup under the menu bar 
 
 ## Install
 
-Requires macOS 14 or later. Run this in Terminal:
+Requires macOS 14 or later on a Mac with Apple silicon. With [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask sparshalc/tap/sudhar
+```
+
+Or download `Sudhar-x.y.z.zip` from the [latest release](https://github.com/sparshalc/Sudhar/releases/latest), unzip it and move `Sudhar.app` to Applications.
+
+Sudhar is not notarized by Apple, so macOS blocks it the first time you open it. Go to System Settings › Privacy & Security and click **Open Anyway**.
+
+To update, run `brew upgrade --cask sudhar`, or download the new release. macOS treats each new version as a different app, so remove Sudhar from the Accessibility list in System Settings and add it again.
+
+### Build from source
+
+You do not need Xcode, only Apple's free Command Line Tools, version 26 or later (`xcode-select --install`). This also works on Intel Macs.
 
 ```sh
 git clone https://github.com/sparshalc/Sudhar.git
@@ -34,9 +48,7 @@ cd Sudhar
 ./build.sh install
 ```
 
-This builds the app, copies it to `/Applications` and opens it. You do not need Xcode, only Apple's free Command Line Tools, version 26 or later. If you do not have them, run `xcode-select --install` first.
-
-To update, run `git pull` and then `./build.sh install` again. macOS treats the new build as a different app, so remove Sudhar from the Accessibility list in System Settings and add it again.
+This builds the app, copies it to `/Applications` and opens it.
 
 ### First launch
 
